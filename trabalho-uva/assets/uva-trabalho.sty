@@ -1,0 +1,355 @@
+% =====================================================================
+% uva-trabalho.sty -- padrao visual dos trabalhos da Universidade Veiga
+% de Almeida (UVA), sobre a classe abntex2 (ABNT NBR 14724).
+%
+% Reproduz o modelo AV1-Compiladores (Word): Times 12 pt, entrelinha 1,5,
+% capitulos em sequencia (sem quebra de pagina), secoes recuadas, quadros
+% com cabecalho azul e linhas zebradas, codigo em caixa escura estilo VS Code.
+% Onde o modelo Word diverge da ABNT, prevalece a ABNT (ver SKILL.md).
+%
+% Uso:  \PassOptionsToPackage{table}{xcolor}   (antes do \documentclass)
+%       \documentclass[12pt,oneside,a4paper,openany,sumario=tradicional,brazil]{abntex2}
+%       \usepackage{uva-trabalho}
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{uva-trabalho}[2026/09/24 v1.0 Padrao visual de trabalhos da UVA]
+
+% ---------------------------------------------------------------------
+% Fontes: Times no texto, Courier no codigo (como no modelo Word)
+% ---------------------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{newtxtext}
+\RequirePackage{newtxmath}
+\renewcommand{\ttdefault}{pcr}
+
+\RequirePackage{indentfirst}
+\RequirePackage{graphicx}
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{listings}
+\RequirePackage{etoolbox}
+\RequirePackage{textcase}
+\RequirePackage{xurl}
+\RequirePackage{hyperref}
+\hypersetup{hidelinks, bookmarksopen=true}
+
+\ifdefined\rowcolors\else
+  \PackageError{uva-trabalho}{xcolor carregado sem a opcao table}%
+    {Coloque \string\PassOptionsToPackage{table}{xcolor} antes do \string\documentclass.}
+\fi
+
+\definecolor{uvaazul}{HTML}{2E74B5}      % cabecalho dos quadros
+\definecolor{uvaazulclaro}{HTML}{DEEAF6} % linhas alternadas
+
+\graphicspath{{figuras/}{./}}
+
+% ---------------------------------------------------------------------
+% Paragrafo: recuo de 1,25 cm na primeira linha, sem espaco entre paragrafos
+% (margens 3/2 cm e entrelinha 1,5 ja vem do abntex2)
+% ---------------------------------------------------------------------
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% ---------------------------------------------------------------------
+% Titulos: serifados e em negrito. Maiusculas sao digitadas no proprio
+% titulo (assim nomes de codigo, como getToken(), mantem a caixa).
+% ---------------------------------------------------------------------
+\renewcommand{\ABNTEXchapterfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXchapterfontsize}{\fontsize{14}{17}\selectfont}
+\renewcommand{\ABNTEXsectionfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsectionfontsize}{\fontsize{13}{16}\selectfont}
+\renewcommand{\ABNTEXsubsectionfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsectionfont}{\rmfamily\bfseries\itshape}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
+
+% Capitulos seguem no fluxo do texto (o modelo nao abre pagina nova)
+\renewcommand{\clearforchapter}{\par}
+\renewcommand{\chapterheadstart}{\vspace{1.5\baselineskip}}
+\setlength{\afterchapskip}{0.9\baselineskip}
+% o abntex2 poe um espaco antes do numero ("  1 INTRODUCAO"); remove
+\patchcmd{\printchapternum}{\space\thechapter}{\thechapter}{}{}
+
+% Secoes recuadas 1,25 cm; linhas quebradas alinham com o numero
+\setsecheadstyle{\ABNTEXsectionfont\ABNTEXsectionfontsize\raggedright\setlength{\leftskip}{1.25cm}}
+\setsubsecheadstyle{\ABNTEXsubsectionfont\ABNTEXsubsectionfontsize\raggedright\setlength{\leftskip}{1.25cm}}
+\setsubsubsecheadstyle{\ABNTEXsubsubsectionfont\ABNTEXsubsubsectionfontsize\raggedright\setlength{\leftskip}{1.25cm}}
+\sethangfrom{\noindent #1}
+\setsecnumformat{\csname the#1\endcsname\space}
+\setbeforesecskip{0.9\baselineskip}
+\setaftersecskip{0.3\baselineskip}
+\setbeforesubsecskip{0.6\baselineskip}
+\setaftersubsecskip{0.3\baselineskip}
+\setbeforesubsubsecskip{0.6\baselineskip}
+\setaftersubsubsecskip{0.3\baselineskip}
+
+% ---------------------------------------------------------------------
+% Sumario: entradas sem negrito, secoes recuadas, pontilhado em todas
+% ---------------------------------------------------------------------
+\renewcommand{\cftchapterfont}{\normalfont}
+\renewcommand{\cftchapterpagefont}{\normalfont}
+\renewcommand{\cftsectionfont}{\normalfont}
+\renewcommand{\cftsectionpagefont}{\normalfont}
+\renewcommand{\cftsubsectionfont}{\normalfont}
+\renewcommand{\cftsubsectionpagefont}{\normalfont}
+\AtBeginDocument{%
+  \setlength{\cftbeforechapterskip}{0.35em}%
+  \cftsetindents{chapter}{0em}{1.3em}%
+  \cftsetindents{section}{1em}{2.2em}%
+  \cftsetindents{subsection}{2em}{3em}%
+  \renewcommand{\cftchapterleader}{\normalfont\cftdotfill{\cftdotsep}}%
+  \renewcommand{\cftchapterdotsep}{\cftdotsep}}
+
+% Nomes dos elementos sem numero, ja em maiusculas
+\AtBeginDocument{%
+  \renewcommand{\contentsname}{SUMÁRIO}%
+  \renewcommand{\bibname}{REFERÊNCIAS}%
+  \renewcommand{\listfigurename}{LISTA DE FIGURAS}%
+  \renewcommand{\listtablename}{LISTA DE TABELAS}%
+}
+
+% ---------------------------------------------------------------------
+% Float "quadro" (o abntex2 nao o define; o modelo canonico cria no .tex).
+% Numeracao continua no documento todo: Quadro 1, Figura 1, Tabela 1.
+% ---------------------------------------------------------------------
+\providecommand{\quadroname}{Quadro}
+\providecommand{\listadequadrosname}{LISTA DE QUADROS}
+\@ifundefined{c@quadro}{%
+  \newfloat{quadro}{loq}{\quadroname}
+  \newlistof{listofquadros}{loq}{\listadequadrosname}
+  \newlistentry{quadro}{loq}{0}
+  \renewcommand{\cftquadroname}{\quadroname\space}
+  \renewcommand*{\cftquadroaftersnum}{\hfill\textendash\hfill}
+}{}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{quadro}{chapter}
+
+% ---------------------------------------------------------------------
+% Numero da pagina no canto superior direito, sem cabecalho de capitulo.
+% Pre-textuais contam mas nao mostram o numero (NBR 14724).
+% ---------------------------------------------------------------------
+\makepagestyle{uva}
+\makeoddhead{uva}{}{}{\small\thepage}
+\makeevenhead{uva}{}{}{\small\thepage}
+\apptocmd{\textual}{\pagestyle{uva}\aliaspagestyle{chapter}{uva}}{}{}
+
+% ---------------------------------------------------------------------
+% Legendas: "Quadro 1 -- Titulo" acima, centralizada, fonte menor;
+% "Fonte: ..." abaixo, centralizada.
+% ---------------------------------------------------------------------
+\renewcommand{\ABNTEXcaptiondelim}{~\textendash~}
+\normalcaption
+\captionstyle{\centering}
+\captionnamefont{\ABNTEXfontereduzida}
+\captiontitlefont{\ABNTEXfontereduzida}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{2pt}
+
+\newcounter{uva@alunos}
+% "Fonte: autores." ou "Fonte: autor." conforme o numero de alunos
+\newcommand{\fonteautores}{%
+  \fonte{\ifnum\value{uva@alunos}>1 autores.\else autor.\fi}}
+
+% ---------------------------------------------------------------------
+% Quadro com cabecalho azul e linhas zebradas
+%   \begin{tabelauva}{|L|L|}
+%     \cab{Lexema} & \cab{Token} \fimcab
+%     sensor & TK\_SENSOR \\ \hline
+%   \end{tabelauva}
+% ---------------------------------------------------------------------
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcommand{\cab}[1]{\makebox[\hsize][c]{\color{white}\bfseries #1}}
+% fecha a linha do cabecalho com um traco de 1 pt: o de 0,5 pt some colado no azul
+% (\global\setlength nao funciona com o pacote calc; por isso a atribuicao direta)
+\newcommand{\fimcab}{\\ \noalign{\global\arrayrulewidth=1pt\relax}\hline
+  \noalign{\global\arrayrulewidth=0.5pt\relax}}
+\newenvironment{tabelauva}[1]{%
+  \par\centering\small\renewcommand{\baselinestretch}{1}\selectfont
+  \renewcommand{\arraystretch}{1.05}%
+  \setlength{\arrayrulewidth}{0.5pt}%
+  \rowcolors{2}{uvaazulclaro}{white}%
+  \tabularx{\linewidth}{#1}\hline\rowcolor{uvaazul}%
+}{%
+  \endtabularx\par
+}
+
+% ---------------------------------------------------------------------
+% Codigo e saidas de terminal: caixa escura estilo VS Code (Dark+),
+% fonte Inconsolata (parecida com Consolas), realce de sintaxe.
+%   \begin{codigo}[language=PythonVS] ... \end{codigo}
+%   \lstinputlisting[style=uva,language=PythonVS]{arq}
+% Sem language= (saida de terminal, log): texto claro sobre fundo escuro.
+% Para a caixa clara antiga (Courier, borda preta), use [style=uvaclaro].
+% ---------------------------------------------------------------------
+\RequirePackage[varqu,scaled=0.95]{inconsolata}
+\renewcommand{\ttdefault}{pcr}   % \texttt no texto continua em Courier
+
+\definecolor{vsBg}{HTML}{1E1E1E}
+\definecolor{vsFg}{HTML}{D4D4D4}
+\definecolor{vsKeyword}{HTML}{569CD6}
+\definecolor{vsControl}{HTML}{C586C0}
+\definecolor{vsString}{HTML}{CE9178}
+\definecolor{vsComment}{HTML}{6A9955}
+\definecolor{vsNumber}{HTML}{B5CEA8}
+\definecolor{vsFunc}{HTML}{DCDCAA}
+\definecolor{vsType}{HTML}{4EC9B0}
+\definecolor{vsLine}{HTML}{858585}
+\definecolor{vsBorder}{HTML}{3C3C3C}
+
+\lstdefinelanguage{PythonVS}{
+  morekeywords=[1]{def,class,import,from,as,lambda,None,True,False,self,with,in,is,not,and,or,pass,yield,global,nonlocal},
+  morekeywords=[2]{if,elif,else,for,while,return,try,except,finally,raise,break,continue,assert},
+  morekeywords=[3]{print,len,range,open,sum,min,max,sorted,enumerate,zip,map,filter,list,dict,set,tuple,str,int,float},
+  morekeywords=[4]{DataFrame,Series,Path,Exception,ValueError},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+  morestring=[b]',
+  morestring=[s]{"""}{"""},
+}
+
+\lstdefinestyle{uvaclaro}{
+  basicstyle=\ttfamily\footnotesize,
+  frame=single, framerule=0.5pt, rulecolor=\color{black},
+  xleftmargin=0pt, xrightmargin=0pt, framexleftmargin=0pt,
+  aboveskip=0pt, belowskip=0pt,
+  columns=fullflexible, keepspaces=true,
+  breaklines=true, breakatwhitespace=false,
+  showstringspaces=false, tabsize=4,
+  upquote=true,
+}
+
+\lstdefinestyle{uva}{
+  basicstyle=\fontfamily{zi4}\selectfont\footnotesize\color{vsFg},
+  backgroundcolor=\color{vsBg},
+  keywordstyle=\color{vsKeyword},
+  keywordstyle={[2]\color{vsControl}},
+  keywordstyle={[3]\color{vsFunc}},
+  keywordstyle={[4]\color{vsType}},
+  commentstyle=\color{vsComment},   % zi4 nao tem italico
+  stringstyle=\color{vsString},
+  numberstyle=\tiny\color{vsLine},
+  frame=single, framerule=0.6pt, rulecolor=\color{vsBorder},
+  framesep=6pt,
+  xleftmargin=22pt, xrightmargin=6pt, framexleftmargin=6pt,
+  aboveskip=6pt, belowskip=6pt,
+  columns=fixed, basewidth=0.5em, keepspaces=true,
+  numbersep=8pt,
+  breaklines=true, breakatwhitespace=false,
+  showstringspaces=false, tabsize=4,
+  extendedchars=true, inputencoding=utf8,
+  literate=
+    {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+    {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1
+    {ô}{{\^o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ü}{{\"u}}1 {ç}{{\c c}}1
+    {Á}{{\'A}}1 {À}{{\`A}}1 {Â}{{\^A}}1 {Ã}{{\~A}}1
+    {É}{{\'E}}1 {Ê}{{\^E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1
+    {Ô}{{\^O}}1 {Õ}{{\~O}}1 {Ú}{{\'U}}1 {Ç}{{\c C}}1
+    {–}{{--}}1 {—}{{---}}1 {-}{{-}}1   % sem isto o listings troca o hifen por sinal de menos
+}
+\lstnewenvironment{codigo}[1][]{\lstset{style=uva,#1}}{}
+
+% ---------------------------------------------------------------------
+% Dados do trabalho
+% ---------------------------------------------------------------------
+\newcommand{\imprimircurso}{}
+\newcommand{\curso}[1]{\renewcommand{\imprimircurso}{#1}}
+\newcommand{\imprimirdisciplina}{}
+\newcommand{\disciplina}[1]{\renewcommand{\imprimirdisciplina}{#1}}
+\newcommand{\imprimiravaliacao}{}
+\newcommand{\avaliacao}[1]{\renewcommand{\imprimiravaliacao}{#1}}
+
+% \professor{o|a}{Nome}  -> "do Prof. Nome" / "da Profa. Nome"
+\newcommand{\uva@artigoprof}{do(a) Prof.(a)}
+\newcommand{\imprimirprofessor}{}
+\newcommand{\professor}[2]{%
+  \ifstrequal{#1}{a}{\renewcommand{\uva@artigoprof}{da Profa.}}%
+                    {\renewcommand{\uva@artigoprof}{do Prof.}}%
+  \renewcommand{\imprimirprofessor}{#2}%
+  \orientador{#2}}
+
+% \aluno[Aluna]{Nome Completo}{Nome abreviado (capa)}{Matricula}
+\newcommand{\uva@capaalunos}{}
+\newcommand{\uva@rostoalunos}{}
+\newcommand{\uva@nomes}{}
+\newcommand{\aluno}[4][Aluno]{%
+  \stepcounter{uva@alunos}%
+  \g@addto@macro\uva@capaalunos{\textbf{#1}: #3\par\textbf{Matrícula}: #4\par}%
+  \g@addto@macro\uva@rostoalunos{\MakeTextUppercase{#2}\par}%
+  \ifdefempty{\uva@nomes}{\gdef\uva@nomes{#2}}{\g@addto@macro\uva@nomes{, #2}}%
+  \autor{\uva@nomes}}
+
+% Texto da natureza do trabalho (folha de rosto); \naturezatrabalho{...} substitui
+\newcommand{\imprimirnatureza}{%
+  Trabalho apresentado à disciplina de \imprimirdisciplina{} do curso de
+  \imprimircurso{} da \imprimirinstituicao, como parte da avaliação
+  \imprimiravaliacao, sob orientação \uva@artigoprof{} \imprimirprofessor.}
+\newcommand{\naturezatrabalho}[1]{\renewcommand{\imprimirnatureza}{#1}}
+
+% Valores padrao (sobrescreva no preambulo se precisar)
+\instituicao{Universidade Veiga de Almeida}
+\curso{Ciência da Computação}
+\local{Rio de Janeiro -- RJ}
+\data{\the\year}
+\newcommand{\imprimirlogo}{logo-uva}
+
+% ---------------------------------------------------------------------
+% Capa
+% ---------------------------------------------------------------------
+\newcommand{\uva@localdata}{%
+  \vfill
+  {\bfseries\MakeTextUppercase{\imprimirlocal}\par
+   \vspace{0.5\baselineskip}\imprimirdata\par}
+  \vspace*{1.2cm}}
+
+\renewcommand{\imprimircapa}{%
+  \clearpage\thispagestyle{empty}%
+  \begingroup\centering
+    \vspace*{-1.1cm}
+    \includegraphics[width=7.5cm]{\imprimirlogo}\par
+    \vspace{0.45cm}
+    {\fontsize{14}{17}\selectfont\bfseries\MakeTextUppercase{\imprimirinstituicao}\par}
+    \vspace{0.4cm}
+    {\bfseries\MakeTextUppercase{curso de \imprimircurso}\par}
+    \vspace{2.6cm}
+    {\fontsize{13}{16}\selectfont\bfseries\imprimiravaliacao{} -- \imprimirdisciplina\par}
+    \vspace{2.4cm}
+    \hspace*{0.5\textwidth}%
+    \begin{minipage}[t]{0.5\textwidth}\raggedright\OnehalfSpacing
+      \uva@capaalunos
+    \end{minipage}\par
+    \vspace{1.6cm}
+    {\fontsize{13}{16}\selectfont\bfseries\DoubleSpacing
+     \MakeTextUppercase{\imprimirtitulo}\par}
+    \uva@localdata
+  \par\endgroup\clearpage}
+
+% ---------------------------------------------------------------------
+% Folha de rosto
+% ---------------------------------------------------------------------
+\renewcommand{\imprimirfolhaderosto}{\@ifstar{\uva@rosto}{\uva@rosto}}
+\newcommand{\uva@rosto}{%
+  \clearpage\thispagestyle{empty}%
+  \begin{center}
+    \vspace*{-0.8cm}
+    {\OnehalfSpacing\uva@rostoalunos}
+    \vspace{3.3cm}
+    {\fontsize{14}{17}\selectfont\bfseries\OnehalfSpacing
+     \MakeTextUppercase{\imprimirtitulo}\par}
+    \vspace{1.1cm}
+    \hspace*{0.5\textwidth}%
+    \begin{minipage}[t]{0.5\textwidth}\SingleSpacing\justifying
+      \imprimirnatureza
+    \end{minipage}\par
+    \uva@localdata
+  \end{center}
+  \clearpage}
+\providecommand{\justifying}{\rightskip=0pt plus 0pt\leftskip=0pt\parfillskip=0pt plus 1fil\relax}
+
+\endinput

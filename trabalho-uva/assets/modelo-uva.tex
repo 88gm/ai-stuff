@@ -1,0 +1,109 @@
+% !TEX program = pdflatex
+% =====================================================================
+% Modelo de trabalho da UVA -- ABNT (abntex2) + padrao visual da UVA
+% Compilar: latexmk -pdf -interaction=nonstopmode -file-line-error main.tex
+% Precisa, na mesma pasta: uva-trabalho.sty e figuras/logo-uva.jpg
+% =====================================================================
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[12pt, oneside, a4paper, openany, sumario=tradicional, english, brazil]{abntex2}
+\usepackage{uva-trabalho}
+\usepackage[alf]{abntex2cite}   % citacoes autor-data (NBR 10520); remova se nao houver referencias
+
+% ---------------------------------------------------------------------
+% Dados do trabalho
+% ---------------------------------------------------------------------
+\titulo{Título do trabalho em uma ou\\duas linhas}  % \\ define a quebra na capa
+\disciplina{Nome da Disciplina}
+\avaliacao{AV1}                                      % AV1, AV2, A1, APS...
+\professor{o}{Nome Completo do Professor}            % {o} "do Prof." | {a} "da Profa."
+% \aluno[Aluno|Aluna]{Nome completo}{Nome abreviado na capa}{Matricula}
+\aluno{Nome Completo do Aluno}{Nome C. do Aluno}{0000000000}
+% \aluno[Aluna]{Nome Completo da Aluna}{Nome C. da Aluna}{0000000000}
+% \curso{Ciência da Computação}                      % padrao do .sty
+% \data{2026}                                        % padrao: ano corrente
+% \naturezatrabalho{Texto próprio da folha de rosto} % substitui o texto automatico
+
+\begin{document}
+\frenchspacing
+
+% ---------------------------------------------------------------------
+% Pre-textuais (contam paginas, sem numero visivel)
+% ---------------------------------------------------------------------
+\imprimircapa
+\imprimirfolhaderosto
+% \listoffigures*\clearpage   % so se o trabalho pedir listas
+% \listofquadros*\clearpage
+\tableofcontents*
+\clearpage
+
+% ---------------------------------------------------------------------
+% Textuais (numero no canto superior direito)
+% ---------------------------------------------------------------------
+\textual
+
+\chapter{INTRODUÇÃO}
+\label{cap:introducao}
+
+Texto da introdução. Parágrafos têm recuo de 1,25~cm e são justificados;
+capítulos seguem na mesma página, como no modelo da UVA.
+
+\chapter{DESENVOLVIMENTO}
+
+\section{PRIMEIRA SEÇÃO}
+
+Os títulos são digitados em maiúsculas; nomes de código mantêm a grafia
+original, como em \texttt{getToken()}. O Quadro~\ref{qua:exemplo} mostra o
+padrão de quadro.
+
+\begin{quadro}[htb]
+  \caption{Título do quadro}
+  \label{qua:exemplo}
+  \begin{tabelauva}{|L|L|}
+    \cab{Coluna A} & \cab{Coluna B} \fimcab
+    valor 1 & descrição 1 \\ \hline
+    valor 2 & descrição 2 \\ \hline
+    valor 3 & descrição 3 \\ \hline
+  \end{tabelauva}
+  \fonteautores
+\end{quadro}
+
+\section{CÓDIGO E FIGURAS}
+
+Trechos de código ficam num quadro com a caixa escura estilo VS Code
+(Quadro~\ref{qua:codigo}); capturas de tela são figuras
+(Figura~\ref{fig:exemplo}).
+
+\begin{quadro}[htb]
+  \caption{Comandos de compilação}
+  \label{qua:codigo}
+\begin{codigo}
+gcc -Wall -Wextra main.c -o programa.exe
+.\programa.exe
+\end{codigo}
+  \fonteautores
+\end{quadro}
+
+\begin{figure}[htb]
+  \caption{Descrição da captura de tela}
+  \label{fig:exemplo}
+  \centering
+  \includegraphics[width=0.6\linewidth]{logo-uva}
+  \fonteautores
+\end{figure}
+
+\chapter{CONCLUSÃO}
+
+Texto da conclusão.
+
+% ---------------------------------------------------------------------
+% Pos-textuais
+% ---------------------------------------------------------------------
+\postextual
+% \bibliography{referencias}   % descomente ao citar algo com \cite{}
+
+% \begin{apendicesenv}
+% \partapendices
+% \chapter{TÍTULO DO APÊNDICE}
+% \end{apendicesenv}
+
+\end{document}
