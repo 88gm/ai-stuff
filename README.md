@@ -35,9 +35,9 @@ Repositório pessoal que funciona como um **marketplace** de tudo que turbina o 
 
 | Skill | O que faz | Stack |
 |:--|:--|:--|
-| [`latex`](./latex) | Escrever, compilar, depurar e revisar LaTeX em qualquer projeto: erros de log, bibliografia, tabelas, figuras e toolchain (`latexmk`, `biber`, `pandoc`). Inclui script de build. | ![LaTeX](https://img.shields.io/badge/-LaTeX-008080?logo=latex&logoColor=white) ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white) |
-| [`abnt-latex`](./abnt-latex) | Trabalhos acadêmicos brasileiros nas normas **ABNT** com `abnTeX2`: citações (NBR 10520), referências (NBR 6023), estrutura (NBR 14724) e caixas de código. Complementa a skill `latex`. | ![ABNT](https://img.shields.io/badge/-ABNT-0f172a) ![abnTeX2](https://img.shields.io/badge/-abnTeX2-008080) |
-| [`trabalho-uva`](./trabalho-uva) | Gera PDFs de trabalhos da **UVA** no padrão visual da universidade: capa com logo, folha de rosto, sumário, quadros e código estilo VS Code. Traz template `.tex`, `.sty` e exemplos. | ![LaTeX](https://img.shields.io/badge/-LaTeX-008080?logo=latex&logoColor=white) |
+| [`latex`](./skills/latex) | Escrever, compilar, depurar e revisar LaTeX em qualquer projeto: erros de log, bibliografia, tabelas, figuras e toolchain (`latexmk`, `biber`, `pandoc`). Inclui script de build. | ![LaTeX](https://img.shields.io/badge/-LaTeX-008080?logo=latex&logoColor=white) ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white) |
+| [`abnt-latex`](./skills/abnt-latex) | Trabalhos acadêmicos brasileiros nas normas **ABNT** com `abnTeX2`: citações (NBR 10520), referências (NBR 6023), estrutura (NBR 14724) e caixas de código. Complementa a skill `latex`. | ![ABNT](https://img.shields.io/badge/-ABNT-0f172a) ![abnTeX2](https://img.shields.io/badge/-abnTeX2-008080) |
+| [`trabalho-uva`](./skills/trabalho-uva) | Gera PDFs de trabalhos da **UVA** no padrão visual da universidade: capa com logo, folha de rosto, sumário, quadros e código estilo VS Code. Traz template `.tex`, `.sty` e exemplos. | ![LaTeX](https://img.shields.io/badge/-LaTeX-008080?logo=latex&logoColor=white) |
 
 > 💡 `trabalho-uva` depende de `latex` e `abnt-latex`. Instale as três juntas.
 
@@ -49,13 +49,13 @@ Cada skill é uma pasta autocontida com um `SKILL.md`. Basta copiá-la para o di
 
 ```bash
 git clone https://github.com/88gm/ai-stuff.git
-cp -r ai-stuff/latex ai-stuff/abnt-latex ai-stuff/trabalho-uva ~/.claude/skills/
+cp -r ai-stuff/skills/latex ai-stuff/skills/abnt-latex ai-stuff/skills/trabalho-uva ~/.claude/skills/
 ```
 
 **Por projeto**:
 
 ```bash
-cp -r ai-stuff/latex ai-stuff/abnt-latex ai-stuff/trabalho-uva ./.claude/skills/
+cp -r ai-stuff/skills/latex ai-stuff/skills/abnt-latex ai-stuff/skills/trabalho-uva ./.claude/skills/
 ```
 
 <details>
@@ -72,17 +72,13 @@ Copy-Item -Recurse "ai-stuff\latex", "ai-stuff\abnt-latex", "ai-stuff\trabalho-u
 
 ```text
 ai-stuff/
-├── abnt-latex/        # normas ABNT em LaTeX
-│   ├── SKILL.md
-│   └── references/
-├── latex/             # build, erros e idiomas LaTeX
-│   ├── SKILL.md
-│   ├── references/
-│   └── scripts/
-└── trabalho-uva/      # template e padrão visual UVA
-    ├── SKILL.md
-    ├── assets/
-    └── references/
+├── skills/            # skills para Claude Code e agentes
+│   ├── abnt-latex/    # normas ABNT em LaTeX
+│   ├── latex/         # build, erros e idiomas LaTeX
+│   └── trabalho-uva/  # template e padrão visual UVA
+├── rules/             # (em breve) regras globais e por projeto
+├── mcps/              # (em breve) configurações de servidores MCP
+└── harness/           # (em breve) hooks, subagentes e automações
 ```
 
 ## 🧩 Anatomia de uma skill
